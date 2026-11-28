@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f8e9e7">
+<title>Our Little Cinema ✦</title>
+<style>
+:root{--cream:#fff9f1;--pink:#f5d9dc;--rose:#c77e89;--deep:#593d4b;--ink:#3f3038;--gold:#d5b47a;--muted:#927b82}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at 12% 8%,#fff 0,transparent 28%),linear-gradient(145deg,#fff8f0,#f6e2e4 58%,#eee0e9);color:var(--ink);font-family:Georgia,'Times New Roman',serif;min-height:100vh}
+button{font:inherit;cursor:pointer}.shell{max-width:1120px;margin:auto;padding:24px}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;font:12px Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}.top a{color:inherit;text-decoration:none;border-bottom:1px solid #d9bfc2;padding-bottom:4px}
+.hero{text-align:center;padding:62px 16px 34px}.eyebrow{font:11px Arial,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:var(--rose)}h1{font-size:clamp(42px,8vw,82px);font-weight:400;line-height:.98;margin:17px 0 14px;color:var(--deep)}.hero p{font-size:17px;line-height:1.7;color:#806a72;max-width:580px;margin:0 auto}.ticket{width:min(760px,100%);margin:22px auto 0;background:#fffaf4;border:1px solid #e7cdd0;border-radius:18px;box-shadow:0 22px 60px #79535d18;overflow:hidden;display:grid;grid-template-columns:1fr 150px;position:relative}.ticket:before,.ticket:after{content:"";position:absolute;right:137px;width:25px;height:25px;background:#f3e4e5;border-radius:50%;z-index:2}.ticket:before{top:-13px}.ticket:after{bottom:-13px}.ticket-main{padding:24px 30px;text-align:left}.ticket-label{font:10px Arial,sans-serif;letter-spacing:.22em;color:var(--rose);text-transform:uppercase}.ticket-title{font-size:28px;color:var(--deep);margin:8px 0}.ticket-sub{font:12px Arial,sans-serif;color:var(--muted);letter-spacing:.08em}.ticket-stub{border-left:1px dashed #dcbfc2;display:grid;place-content:center;text-align:center;padding:18px}.ticket-stub strong{font:28px Georgia;color:var(--rose)}.ticket-stub span{font:9px Arial,sans-serif;letter-spacing:.18em;color:var(--muted);margin-top:6px}
+.btn{border:0;border-radius:999px;padding:14px 23px;background:var(--deep);color:#fff8f1;font:12px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;box-shadow:0 8px 22px #593d4b28;transition:.2s}.btn:hover{transform:translateY(-2px);background:#765363}.btn.secondary{background:#fff8f1;color:var(--deep);border:1px solid #e6c9cd;box-shadow:none}.hero .btn{margin-top:26px}
+.countdown{width:min(510px,100%);margin:24px auto 0;padding:18px 20px 15px;background:#fffaf4b8;border:1px solid #e7cdd0;border-radius:18px;box-shadow:0 12px 32px #79535d10}
+.count-label,.count-note{font:10px Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--rose)}
+.count-units{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:13px 0}
+.count-units div{display:grid;gap:3px}
+.count-units strong{font-size:clamp(24px,5vw,35px);font-weight:400;color:var(--deep);font-variant-numeric:tabular-nums}
+.count-units span{font:9px Arial,sans-serif;letter-spacing:.15em;text-transform:uppercase;color:var(--muted)}
+.count-note{font-size:9px;color:#9b828a}
+.theatre{margin:42px auto 0;background:linear-gradient(135deg,#694b5b,#392d3b);border-radius:28px;padding:clamp(18px,4vw,38px);box-shadow:0 30px 70px #49313c35;position:relative;overflow:hidden}.theatre:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 35px,#ffffff08 36px 37px);pointer-events:none}.marquee{display:flex;justify-content:center;gap:9px;margin-bottom:20px;color:#f3d9b1;font:10px Arial,sans-serif;letter-spacing:.25em;text-transform:uppercase}.bulb{width:6px;height:6px;background:#f7dba8;border-radius:50%;box-shadow:0 0 10px #f7dba8;display:inline-block;vertical-align:middle}
+.screen-frame{max-width:850px;margin:auto;padding:12px;border:1px solid #d9b58d;border-radius:16px;background:#2e2430;box-shadow:inset 0 0 0 4px #ffffff0c,0 12px 30px #1c1420aa}.screen{min-height:390px;border-radius:9px;overflow:hidden;position:relative;display:flex;align-items:center;justify-content:center;text-align:center;padding:30px;background:linear-gradient(135deg,#f7e6df,#e8cbd4 58%,#d7c8df);transition:background .6s}.screen:after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 40%,#fff8 0,transparent 55%);pointer-events:none}.scene-content{position:relative;z-index:1;max-width:620px}.scene-kicker{font:10px Arial,sans-serif;letter-spacing:.25em;text-transform:uppercase;color:#986d79}.scene-title{font-size:clamp(34px,6vw,58px);font-weight:400;color:#654653;line-height:1.05;margin:13px 0}.scene-copy{font-size:17px;line-height:1.75;color:#715b65;white-space:pre-line}.scene-symbol{font-size:58px;margin-bottom:8px;filter:drop-shadow(0 8px 10px #79545c20)}.screen-controls{display:flex;justify-content:space-between;align-items:center;gap:12px;max-width:850px;margin:18px auto 0;color:#f7e8e1;font:11px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase}.control-group{display:flex;gap:8px}.screen-controls button{border:1px solid #f4dfcf66;background:#ffffff12;color:#fff5eb;border-radius:50px;padding:10px 15px;font:11px Arial,sans-serif}.screen-controls button:disabled{opacity:.35;cursor:not-allowed}
+.progress{height:3px;background:#ffffff2b;max-width:850px;margin:18px auto 0;border-radius:5px;overflow:hidden}.progress span{display:block;height:100%;width:0;background:#f3d4b2;transition:width .35s}
+.chapters{padding:66px 0 22px;text-align:center}.chapters h2{font-weight:400;font-size:36px;color:var(--deep);margin:10px 0}.chapters>p{font:13px Arial,sans-serif;color:var(--muted);line-height:1.7}.chapter-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:25px}.chapter{background:#fff9f2b8;border:1px solid #e8d0d1;border-radius:16px;padding:18px 12px;text-align:left;transition:.2s;cursor:pointer}.chapter:hover,.chapter.active{transform:translateY(-3px);border-color:#c98d99;box-shadow:0 12px 24px #81586614}.chapter small{font:9px Arial,sans-serif;letter-spacing:.18em;color:var(--rose)}.chapter strong{display:block;font-size:17px;font-weight:400;color:var(--deep);margin:8px 0}.chapter span{font:11px Arial,sans-serif;color:#927d83;line-height:1.5}
+.end-card{max-width:720px;margin:35px auto 55px;padding:34px 25px;text-align:center;background:#fffaf4;border:1px solid #e8d0d1;border-radius:24px;box-shadow:0 18px 50px #79535d12}.end-card .star{font-size:27px;color:var(--gold)}.end-card h2{font-size:34px;font-weight:400;color:var(--deep);margin:12px}.end-card p{font-size:16px;line-height:1.8;color:#806a72;max-width:540px;margin:0 auto 20px}.end-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.footer{text-align:center;padding:0 0 28px;color:#9c858c;font:10px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);background:#4c3945;color:#fff8f0;padding:12px 18px;border-radius:30px;font:12px Arial,sans-serif;opacity:0;pointer-events:none;transition:.3s;z-index:10}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:700px){.shell{padding:17px}.hero{padding-top:45px}.ticket{grid-template-columns:1fr 95px}.ticket:before,.ticket:after{right:82px}.ticket-main{padding:20px}.ticket-title{font-size:23px}.screen{min-height:360px;padding:22px 16px}.screen-controls{flex-wrap:wrap;justify-content:center}.chapter-grid{grid-template-columns:repeat(2,1fr)}.chapters{padding-top:48px}}
+@media(max-width:390px){.ticket-stub strong{font-size:22px}.chapter-grid{gap:8px}.chapter{padding:14px 10px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="shell">
+  <nav class="top"><a href="index.html">← Back to the birthday page</a><span>Special screening · No. 001</span></nav>
+  <header class="hero">
+    <div class="eyebrow">A little countdown made with a lot of heart</div>
+    <h1>Our Little<br><i>Cinema</i></h1>
+    <p>One screen, a handful of little moments, and 29 little days until the big day. Your seat is ready.</p>
+    <div class="ticket">
+      <div class="ticket-main"><div class="ticket-label">Admit one · Always welcome</div><div class="ticket-title">The Countdown to You</div><div class="ticket-sub">A little countdown · Made just for you</div></div>
+      <div class="ticket-stub"><strong>27</strong><span>DECEMBER<br>2026</span></div>
+    </div>
+    <div class="countdown" aria-live="polite">
+      <div class="count-label">Only 29 days left</div>
+      <div class="count-units">
+        <div><strong id="days">29</strong><span>days</span></div>
+        <div><strong id="hours">00</strong><span>hours</span></div>
+        <div><strong id="minutes">00</strong><span>minutes</span></div>
+        <div><strong id="seconds">00</strong><span>seconds</span></div>
+      </div>
+      <div class="count-note">Counting down to 27 December 2026</div>
+    </div>
+    <button class="btn" id="startBtn">Start the screening&nbsp; ▶</button>
+  </header>
+
+  <main>
+    <section class="theatre" id="theatre" aria-label="Interactive cinema screen">
+      <div class="marquee"><span class="bulb"></span> Now showing <span class="bulb"></span></div>
+      <div class="screen-frame">
+        <div class="screen" id="screen" aria-live="polite">
+          <div class="scene-content">
+            <div class="scene-symbol" id="symbol">🎞️</div>
+            <div class="scene-kicker" id="kicker">Please take your seat</div>
+            <h2 class="scene-title" id="sceneTitle">The story is about to begin</h2>
+            <p class="scene-copy" id="sceneCopy">Dim the lights, get comfortable, and press play when you're ready.</p>
+          </div>
+        </div>
+      </div>
+      <div class="screen-controls">
+        <div id="sceneCount">INTRO · 00 / 06</div>
+        <div class="control-group">
+          <button id="prevBtn" disabled>← Previous</button>
+          <button id="nextBtn">Next scene →</button>
+        </div>
+      </div>
+      <div class="progress"><span id="progressBar"></span></div>
+    </section>
+
+    <section class="chapters">
+      <div class="eyebrow">The film reel</div>
+      <h2>Choose a chapter</h2>
+      <p>You can watch in order, or revisit any scene whenever you like.</p>
+      <div class="chapter-grid" id="chapterGrid"></div>
+    </section>
+
+    <section class="end-card">
+      <div class="star">✦ ✧ ✦</div>
+      <div class="eyebrow">The countdown keeps going</div>
+      <h2>The best day is getting closer.</h2>
+      <p>Until then, here are a few little reminders, a little music, and plenty of reasons to look forward to the day. The birthday wishes can wait.</p>
+      <div class="end-actions">
+        <button class="btn" id="replayBtn">Watch again ↻</button>
+        <button class="btn secondary" id="playlistBtn">Visit the playlist ♫</button>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">29 days to go · The story is still unfolding</footer>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+const birthdayStart = new Date("2026-12-27T00:00:00+05:30").getTime();
+
+const scenes = [
+ {kicker:"Opening credits",title:"The countdown begins.",copy:"A little page, made just for you. There are 29 days to go, and this is only the beginning.",symbol:"🎬",bg:"linear-gradient(135deg,#f8e9df,#eacbd5 58%,#ddd0e7)"},
+ {kicker:"Scene 01 · Little moments",title:"A few more days of surprises.",copy:"Small smiles, unexpected messages, favourite songs, and moments worth keeping. Let's make the days leading up to it feel special.",symbol:"☁️",bg:"linear-gradient(135deg,#fff0df,#f2d7d9 55%,#e6d8e9)"},
+ {kicker:"Scene 02 · The soundtrack",title:"A song for the wait.",copy:"Every countdown needs a soundtrack. Here are the songs for these almost-there days — press pause on the rush and enjoy the little things.",symbol:"♫",bg:"linear-gradient(135deg,#f8e4e5,#e7d5eb 55%,#d7dff0)"},
+ {kicker:"Scene 03 · A little reminder",title:"You make days feel brighter.",copy:"Not every special moment needs a big occasion. Sometimes a random conversation or a shared laugh is enough to make an ordinary day memorable.",symbol:"🌷",bg:"linear-gradient(135deg,#fff0e7,#f4d4dd 58%,#ead8e6)"},
+ {kicker:"Scene 04 · Almost there",title:"One day closer, every day.",copy:"The calendar is moving, the excitement is growing, and something lovely is waiting at the end of this countdown. No birthday wishes just yet — it's not time.",symbol:"✨",bg:"linear-gradient(135deg,#f8eddf,#ead8df 55%,#d8d9ec)"},
+ {kicker:"Final scene · For now",title:"To be continued…",copy:"This is just the countdown chapter. The real celebration can wait until 27 December. Until then, let's enjoy every day that brings us closer.",symbol:"🎞️",bg:"linear-gradient(135deg,#fff0d9,#f4d4d9 55%,#e7d9ee)"}
+];
+
+let current = -1;
+const $ = id => document.getElementById(id);
+
+function showScene(index) {
+  current = Math.max(-1, Math.min(scenes.length - 1, index));
+  const intro = current === -1;
+  const scene = intro
+    ? {kicker:"Please take your seat", title:"The countdown is rolling.", copy:"Dim the lights, get comfortable, and press play. There are 29 days left until 27 December.", symbol:"🎞️", bg:"linear-gradient(135deg,#f7e6df,#e8cbd4 58%,#d7c8df)"}
+    : scenes[current];
+
+  $("kicker").textContent = scene.kicker;
+  $("sceneTitle").textContent = scene.title;
+  $("sceneCopy").textContent = scene.copy;
+  $("symbol").textContent = scene.symbol;
+  $("screen").style.background = scene.bg;
+  $("sceneCount").textContent = intro
+    ? "INTRO · 00 / 06"
+    : `SCENE ${String(current + 1).padStart(2, "0")} / 06`;
+  $("prevBtn").disabled = current <= 0;
+  $("nextBtn").textContent = current === scenes.length - 1 ? "Back to credits ↺" : "Next scene →";
+  $("progressBar").style.width = (intro ? 0 : ((current + 1) / scenes.length) * 100) + "%";
+  document.querySelectorAll(".chapter").forEach((el, i) => el.classList.toggle("active", i === current));
+}
+
+function startScreening() {
+  showScene(0);
+  $("theatre").scrollIntoView({behavior:"smooth", block:"center"});
+}
+
+$("startBtn").addEventListener("click", startScreening);
+$("nextBtn").addEventListener("click", () => {
+  showScene(current === scenes.length - 1 ? -1 : current + 1);
+});
+$("prevBtn").addEventListener("click", () => showScene(current - 1));
+$("replayBtn").addEventListener("click", () => {
+  showScene(-1);
+  $("theatre").scrollIntoView({behavior:"smooth", block:"center"});
+  $("toast").textContent = "The projector is ready for another showing ✦";
+  showToast();
+});
+$("playlistBtn").addEventListener("click", () => location.href = "playlist.html");
+
+const chapters = [
+  ["01", "Little moments", "A collection of ordinary magic"],
+  ["02", "The soundtrack", "A song for the countdown"],
+  ["03", "A little reminder", "The things worth celebrating"],
+  ["04", "Almost there", "One day closer"],
+  ["05", "For now", "To be continued…"]
+];
+const grid = $("chapterGrid");
+chapters.forEach((chapter, i) => {
+  const button = document.createElement("button");
+  button.className = "chapter";
+  button.type = "button";
+  button.innerHTML = `<small>CHAPTER ${chapter[0]}</small><strong>${chapter[1]}</strong><span>${chapter[2]}</span>`;
+  button.addEventListener("click", () => {
+    showScene(i === 4 ? 5 : i + 1);
+    $("theatre").scrollIntoView({behavior:"smooth", block:"center"});
+  });
+  grid.appendChild(button);
+});
+
+let toastTimer;
+function showToast() {
+  const el = $("toast");
+  el.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove("show"), 2400);
+}
+
+function updateCountdown() {
+  const remaining = Math.max(0, birthdayStart - Date.now());
+  const days = Math.ceil(remaining / 86400000);
+  const hours = Math.floor((remaining % 86400000) / 3600000);
+  const minutes = Math.floor((remaining % 3600000) / 60000);
+  const seconds = Math.floor((remaining % 60000) / 1000);
+
+  $("days").textContent = String(days).padStart(2, "0");
+  $("hours").textContent = String(hours).padStart(2, "0");
+  $("minutes").textContent = String(minutes).padStart(2, "0");
+  $("seconds").textContent = String(seconds).padStart(2, "0");
+
+  const label = document.querySelector(".count-label");
+  label.textContent = remaining === 0 ? "It's the day we've been counting down to" : `Only ${days} days left`;
+}
+updateCountdown();
+setInterval(updateCountdown, 1000);
+showScene(-1);
+</script>
+</body>
+</html>
