@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fff5ef">
+<title>Our Movie Diary</title>
+<style>
+:root{--cream:#fff8f0;--paper:#fffdf9;--pink:#f4cbd1;--rose:#b96f80;--ink:#57464b;--muted:#9a8588;--line:#efdde0;--lav:#e9e1f2}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at 12% 8%,#fbe5e7 0,transparent 28%),radial-gradient(circle at 90% 25%,#eee7f7 0,transparent 25%),var(--cream);color:var(--ink);font-family:Georgia,'Times New Roman',serif}
+a{color:inherit}
+.wrap{width:min(1080px,92%);margin:auto}
+.top{display:flex;justify-content:space-between;align-items:center;padding:24px 0;gap:14px;font-family:Arial,sans-serif}
+.brand{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--rose)}
+.nav{display:flex;gap:16px;flex-wrap:wrap;font-size:13px}
+.nav a{text-decoration:none;color:#8c7278;border-bottom:1px solid transparent}
+.nav a:hover{border-color:var(--rose)}
+.hero{text-align:center;padding:50px 12px 36px}
+.eyebrow{font:11px Arial,sans-serif;letter-spacing:3px;text-transform:uppercase;color:var(--rose)}
+h1{font-size:clamp(42px,7vw,76px);font-weight:normal;line-height:1.02;margin:14px 0;color:#76545e}
+.subtitle{font-size:17px;line-height:1.7;max-width:590px;margin:0 auto;color:#927b80}
+.countdown{display:inline-flex;align-items:center;gap:10px;margin-top:24px;padding:11px 18px;border:1px solid #e8cbd0;border-radius:999px;background:#fffaf7;font:12px Arial,sans-serif;color:#936b75}
+.countdown strong{font-size:18px;color:#b96f80}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin:28px 0 18px}
+.section-head h2{font-weight:normal;font-size:29px;margin:0;color:#76545e}
+.section-head p{font:12px Arial,sans-serif;color:var(--muted);margin:0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;padding-bottom:42px}
+.ticket{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 12px 30px #9b77800d;transition:transform .2s,box-shadow .2s}
+.ticket:hover{transform:translateY(-3px);box-shadow:0 16px 34px #9b77801a}
+.ticket-top{display:flex;min-height:178px}
+.poster{width:37%;min-width:118px;display:flex;align-items:center;justify-content:center;text-align:center;padding:14px;background:linear-gradient(145deg,#f7dce0,#f7eee8);position:relative}
+.ticket:nth-child(2) .poster,.ticket:nth-child(5) .poster{background:linear-gradient(145deg,#e8def1,#f8e9e8)}
+.ticket:nth-child(3) .poster,.ticket:nth-child(6) .poster{background:linear-gradient(145deg,#f6e7c9,#f8dfe3)}
+.poster .symbol{font-size:42px;display:block;margin-bottom:8px}
+.poster small{font:9px Arial,sans-serif;letter-spacing:2px;text-transform:uppercase;color:#8e6973}
+.info{padding:22px 20px;flex:1;min-width:0}
+.kicker{font:10px Arial,sans-serif;letter-spacing:2px;text-transform:uppercase;color:#b27d88}
+.info h3{font-size:25px;font-weight:normal;margin:9px 0 8px;color:#76545e}
+.info p{font-size:14px;line-height:1.55;color:#927b80;margin:0}
+.ticket-bottom{border-top:1px dashed #e8cbd0;padding:13px 17px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.stub{font:10px Arial,sans-serif;letter-spacing:1.5px;color:#b08b91;text-transform:uppercase}
+.open{border:0;border-radius:999px;background:#f4dce0;color:#885c67;padding:10px 15px;font:12px Arial,sans-serif;cursor:pointer;transition:.2s}
+.open:hover{background:#edcbd2}
+.details{display:none;padding:0 19px 18px;font-size:14px;line-height:1.7;color:#806c71}
+.details.show{display:block}
+.details strong{color:#a56f7a;font-weight:normal}
+.note{background:#fffaf7;border:1px solid var(--line);border-radius:18px;padding:24px;margin:8px 0 48px;text-align:center}
+.note .star{font-size:22px}
+.note h2{font-size:25px;font-weight:normal;margin:8px 0;color:#76545e}
+.note p{font-size:14px;line-height:1.7;color:#927b80;max-width:620px;margin:0 auto}
+footer{text-align:center;padding:22px 10px 34px;color:#a58e92;font:11px Arial,sans-serif;letter-spacing:1px}
+@media(max-width:680px){.top{align-items:flex-start;flex-direction:column}.hero{padding-top:35px}.grid{grid-template-columns:1fr}.section-head{align-items:flex-start;flex-direction:column}.ticket-top{min-height:165px}.info{padding:18px 15px}.info h3{font-size:22px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="brand">A little collection of someday ✦</div>
+  <nav class="nav" aria-label="Main navigation">
+    <a href="index.html">Waffle home</a>
+    <a href="playlist.html">Playlist ♫</a>
+    <a href="cinema.html">Our Little Cinema</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero">
+  <div class="eyebrow">The little things we could do</div>
+  <h1>Our Movie Diary</h1>
+  <p class="subtitle">A tiny collection of imaginary movie dates, cozy plans and stories waiting to happen. Pick a ticket and see what's on the plan.</p>
+  <div class="countdown"><span>Until the big day</span><strong id="days">28</strong><span id="dayLabel">days to go</span><span>♡</span></div>
+</section>
+
+<section aria-labelledby="tickets-title">
+  <div class="section-head">
+    <h2 id="tickets-title">A few tickets for someday</h2>
+    <p>Choose any ticket to reveal its little plan</p>
+  </div>
+  <div class="grid">
+    <article class="ticket">
+      <div class="ticket-top">
+        <div class="poster"><div><span class="symbol">☁</span><small>Cloud nine cinema</small></div></div>
+        <div class="info"><div class="kicker">Ticket no. 001 · cozy night</div><h3>The Blanket Fort</h3><p>A comfort movie, soft blankets and snacks picked together.</p></div>
+      </div>
+      <div class="ticket-bottom"><span class="stub">Admit two · whenever</span><button class="open" aria-expanded="false">Open ticket ↗</button></div>
+      <div class="details"><strong>The plan:</strong> Build the coziest blanket fort, choose a feel-good film and rate the snacks like serious movie critics.</div>
+    </article>
+
+    <article class="ticket">
+      <div class="ticket-top">
+        <div class="poster"><div><span class="symbol">☾</span><small>Moonlight pictures</small></div></div>
+        <div class="info"><div class="kicker">Ticket no. 002 · late show</div><h3>Midnight Matinee</h3><p>A late-night movie pick with a playlist for the journey there and back.</p></div>
+      </div>
+      <div class="ticket-bottom"><span class="stub">Admit two · someday</span><button class="open" aria-expanded="false">Open ticket ↗</button></div>
+      <div class="details"><strong>The plan:</strong> Pick a movie neither of you has seen, make a little snack plate and share the best scene afterwards.</div>
+    </article>
+
+    <article class="ticket">
+      <div class="ticket-top">
+        <div class="poster"><div><span class="symbol">✿</span><small>Sunday studio</small></div></div>
+        <div class="info"><div class="kicker">Ticket no. 003 · feel-good film</div><h3>Sunday in Bloom</h3><p>A sunny afternoon, a cheerful movie and absolutely no rush.</p></div>
+      </div>
+      <div class="ticket-bottom"><span class="stub">Admit two · someday</span><button class="open" aria-expanded="false">Open ticket ↗</button></div>
+      <div class="details"><strong>The plan:</strong> Choose a light-hearted film, make a favourite drink and pause afterwards to give it a very official star rating.</div>
+    </article>
+
+    <article class="ticket">
+      <div class="ticket-top">
+        <div class="poster"><div><span class="symbol">🍿</span><small>Popcorn palace</small></div></div>
+        <div class="info"><div class="kicker">Ticket no. 004 · snack special</div><h3>The Snack Awards</h3><p>A movie night where the snacks get almost as much attention as the film.</p></div>
+      </div>
+      <div class="ticket-bottom"><span class="stub">Admit two · someday</span><button class="open" aria-expanded="false">Open ticket ↗</button></div>
+      <div class="details"><strong>The plan:</strong> Try a few snacks, invent funny award categories and crown the night's snack champion.</div>
+    </article>
+
+    <article class="ticket">
+      <div class="ticket-top">
+        <div class="poster"><div><span class="symbol">★</span><small>Starlight reels</small></div></div>
+        <div class="info"><div class="kicker">Ticket no. 005 · adventure pick</div><h3>Plot Twist Please</h3><p>A mystery or adventure film and guesses about what happens next.</p></div>
+      </div>
+      <div class="ticket-bottom"><span class="stub">Admit two · someday</span><button class="open" aria-expanded="false">Open ticket ↗</button></div>
+      <div class="details"><strong>The plan:</strong> Make predictions before the big reveal. Bonus points for the funniest completely-wrong theory.</div>
+    </article>
+
+    <article class="ticket">
+      <div class="ticket-top">
+        <div class="poster"><div><span class="symbol">♡</span><small>Little memories cinema</small></div></div>
+        <div class="info"><div class="kicker">Ticket no. 006 · your choice</div><h3>Pick the Picture</h3><p>The most important ticket: the movie is chosen by the guest of honour.</p></div>
+      </div>
+      <div class="ticket-bottom"><span class="stub">Admit two · your call</span><button class="open" aria-expanded="false">Open ticket ↗</button></div>
+      <div class="details"><strong>The plan:</strong> One person picks the film, the other handles the snacks. No debates about the choice until the credits roll.</div>
+    </article>
+  </div>
+</section>
+
+<section class="note">
+  <div class="star">✦</div>
+  <h2>More stories, still unwritten</h2>
+  <p>These are just little ideas for another day. No schedule, no pressure — just a collection of fun plans to look forward to, one ticket at a time.</p>
+</section>
+</main>
+<footer>MADE OF LITTLE PLANS & A LOT OF IMAGINATION · ♡</footer>
+</div>
+<script>
+(function(){
+  const target = new Date('2026-12-27T00:00:00+05:30').getTime();
+  const daysEl = document.getElementById('days');
+  const labelEl = document.getElementById('dayLabel');
+  function update(){
+    const diff = target - Date.now();
+    if(diff <= 0){ daysEl.textContent = '0'; labelEl.textContent = 'the day is here'; return; }
+    const days = Math.ceil(diff / 86400000);
+    daysEl.textContent = String(days);
+    labelEl.textContent = days === 1 ? 'day to go' : 'days to go';
+  }
+  update(); setInterval(update, 1000);
+  document.querySelectorAll('.open').forEach(button => {
+    button.addEventListener('click', () => {
+      const details = button.closest('.ticket').querySelector('.details');
+      const opening = !details.classList.contains('show');
+      details.classList.toggle('show', opening);
+      button.textContent = opening ? 'Close ticket ×' : 'Open ticket ↗';
+      button.setAttribute('aria-expanded', String(opening));
+    });
+  });
+})();
+</script>
+</body>
+</html>
