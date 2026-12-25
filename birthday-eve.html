@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One More Sleep ♡</title>
+<style>
+:root{--ink:#493743;--rose:#a95f7a}*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--ink);font-family:Georgia,serif;background:radial-gradient(circle at 15% 15%,#fff 0,transparent 27%),linear-gradient(135deg,#f9e8e9,#f6dce5 52%,#f8eee5)}
+main{min-height:100vh;display:grid;place-items:center;padding:24px 14px}
+.card{width:min(760px,100%);padding:clamp(24px,5vw,54px);border:1px solid #fff9;border-radius:26px;background:#fff9f4e8;box-shadow:0 25px 80px #8e536522;text-align:center}
+.kicker{font:11px Arial,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#a65e78}
+h1{font-size:clamp(38px,7vw,68px);font-weight:normal;line-height:1.04;margin:14px 0;color:#70485c}
+.subtitle{font-size:18px;line-height:1.6;color:#806675;max-width:540px;margin:auto}
+.counter{display:inline-block;margin:24px auto 30px;padding:10px 18px;border:1px solid #e9bdcb;border-radius:99px;background:#fff9;color:#92556d;font:12px Arial,sans-serif;letter-spacing:.12em}
+.envelope-wrap{margin:4px auto 24px;width:min(300px,80vw);height:205px;position:relative;perspective:900px;cursor:pointer;outline:none}
+.envelope{position:absolute;inset:30px 0 0;background:#d98ca4;border-radius:8px;box-shadow:0 15px 28px #94546a33}
+.envelope:before{content:"";position:absolute;inset:0;background:linear-gradient(145deg,transparent 49.5%,#c97791 50%) left/50% 100% no-repeat,linear-gradient(215deg,transparent 49.5%,#e6a9ba 50%) right/50% 100% no-repeat;z-index:3}
+.flap{position:absolute;left:0;right:0;top:0;height:115px;background:#e7a9ba;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .8s;z-index:5}
+.letter{position:absolute;left:8%;width:84%;bottom:15px;height:140px;background:#fffaf5;border-radius:5px;padding:17px 12px;box-shadow:0 4px 12px #7d4a5b22;transition:transform .9s;z-index:2;color:#9a6378;font-size:16px}
+.seal{position:absolute;z-index:6;left:50%;top:75px;transform:translateX(-50%);width:43px;height:43px;border-radius:50%;background:#b85f7e;color:white;display:grid;place-items:center;font-size:21px;transition:opacity .3s}
+.envelope-wrap.open .flap{transform:rotateX(180deg);z-index:1}.envelope-wrap.open .letter{transform:translateY(-115px);z-index:4}.envelope-wrap.open .seal{opacity:0}
+.hint{font:12px Arial,sans-serif;color:#9b7181;letter-spacing:.08em;margin-top:8px}
+.letter-content{display:none;text-align:left;margin:30px auto 0;max-width:570px;padding:28px clamp(20px,4vw,38px);background:#fffdfa;border:1px solid #f0d9df;border-radius:18px;box-shadow:0 12px 35px #9d607016;line-height:1.85;font-size:17px;animation:rise .7s}
+.letter-content.show{display:block}.letter-content p{margin:0 0 15px}.signoff{text-align:right;color:#a65e78;font-style:italic;margin-top:22px}
+button{border:0;border-radius:99px;padding:13px 23px;background:var(--rose);color:white;font:13px Arial,sans-serif;cursor:pointer}
+button:hover{background:#914d67}.actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:25px}
+.secondary{background:#fff;color:#92556d;border:1px solid #e7bdca}
+footer{margin-top:28px;font:11px Arial,sans-serif;letter-spacing:.12em;color:#a47d8d}
+.spark{position:fixed;color:#fff;animation:float 7s ease-in-out infinite;pointer-events:none}
+@keyframes float{0%,100%{transform:translateY(0);opacity:.35}50%{transform:translateY(-24px);opacity:.9}}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:520px){.card{border-radius:20px}.letter-content{font-size:16px}.envelope-wrap{height:185px}.envelope{top:25px}.flap{height:105px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style></head>
+<body>
+<span class="spark" style="top:12%;left:12%;font-size:22px">✦</span><span class="spark" style="top:22%;right:13%;font-size:16px;animation-delay:1.5s">✧</span><span class="spark" style="bottom:16%;left:18%;font-size:19px;animation-delay:2.5s">✦</span><span class="spark" style="bottom:20%;right:12%;font-size:24px;animation-delay:3.5s">✧</span>
+<main><section class="card">
+<div class="kicker">December 26 · A little note before your day</div>
+<h1>One More Sleep ♡</h1>
+<p class="subtitle">The special day is almost here. Before it begins, there's one little letter waiting just for you.</p>
+<div class="counter" id="countdown">1 DAY LEFT · 27 DECEMBER</div>
+<div class="envelope-wrap" id="envelope" role="button" tabindex="0" aria-label="Open the birthday eve letter">
+<div class="envelope"><div class="letter">A little note, saved for you…<br><span style="font-size:22px">♡</span></div><div class="flap"></div><div class="seal">♡</div></div></div>
+<div class="hint" id="hint">TAP THE ENVELOPE TO OPEN YOUR LETTER</div>
+<article class="letter-content" id="letter">
+<p>Hey you,</p>
+<p>Just one more sleep until your birthday. I hope tomorrow brings you the kind of happiness that stays with you long after the candles are blown out.</p>
+<p>I hope you get plenty of reasons to smile, little moments that make you feel appreciated, and time to enjoy everything you love. You deserve a day that feels as lovely and special as the memories you create.</p>
+<p>Thank you for being someone who makes ordinary moments brighter. I made this little birthday journey with care, and I hope every page brings a smile.</p>
+<p>For tonight, enjoy the excitement. Tomorrow is your day. ♡</p>
+<div class="signoff">With lots of good wishes ♡</div>
+</article>
+<div class="actions"><button id="openBtn" type="button">Open the letter ♡</button><button class="secondary" id="replayBtn" type="button">Close &amp; replay</button></div>
+<footer>MADE WITH CARE · THE COUNTDOWN TO 27 DECEMBER</footer>
+</section></main>
+<script>
+const envelope=document.getElementById('envelope'),letter=document.getElementById('letter'),hint=document.getElementById('hint');
+function openLetter(){envelope.classList.add('open');letter.classList.add('show');hint.textContent='A LITTLE NOTE, JUST FOR YOU ♡'}
+function closeLetter(){envelope.classList.remove('open');letter.classList.remove('show');hint.textContent='TAP THE ENVELOPE TO OPEN YOUR LETTER'}
+envelope.addEventListener('click',openLetter);
+envelope.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openLetter()}});
+document.getElementById('openBtn').addEventListener('click',openLetter);document.getElementById('replayBtn').addEventListener('click',closeLetter);
+function updateCountdown(){const now=new Date();let target=new Date(now.getFullYear(),11,27);if(now>target)target=new Date(now.getFullYear()+1,11,27);const today=new Date(now.getFullYear(),now.getMonth(),now.getDate());const days=Math.max(0,Math.ceil((target-today)/86400000));document.getElementById('countdown').textContent=days===0?'IT’S THE SPECIAL DAY!':days===1?'1 DAY LEFT · 27 DECEMBER':`${days} DAYS LEFT · 27 DECEMBER`}
+updateCountdown();
+</script></body></html>
