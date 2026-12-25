@@ -1,74 +1,34 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>One More Sleep ♡</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Last Little Chapter ♡</title>
 <style>
-:root{--ink:#493743;--rose:#a95f7a}*{box-sizing:border-box}
-body{margin:0;min-height:100vh;color:var(--ink);font-family:Georgia,serif;background:radial-gradient(circle at 15% 15%,#fff 0,transparent 27%),linear-gradient(135deg,#f9e8e9,#f6dce5 52%,#f8eee5)}
-main{min-height:100vh;display:grid;place-items:center;padding:24px 14px}
-.card{width:min(760px,100%);padding:clamp(24px,5vw,54px);border:1px solid #fff9;border-radius:26px;background:#fff9f4e8;box-shadow:0 25px 80px #8e536522;text-align:center}
-.kicker{font:11px Arial,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#a65e78}
-h1{font-size:clamp(38px,7vw,68px);font-weight:normal;line-height:1.04;margin:14px 0;color:#70485c}
-.subtitle{font-size:18px;line-height:1.6;color:#806675;max-width:540px;margin:auto}
-.counter{display:inline-block;margin:24px auto 30px;padding:10px 18px;border:1px solid #e9bdcb;border-radius:99px;background:#fff9;color:#92556d;font:12px Arial,sans-serif;letter-spacing:.12em}
-.envelope-wrap{margin:4px auto 24px;width:min(300px,80vw);height:205px;position:relative;perspective:900px;cursor:pointer;outline:none}
-.envelope{position:absolute;inset:30px 0 0;background:#d98ca4;border-radius:8px;box-shadow:0 15px 28px #94546a33}
-.envelope:before{content:"";position:absolute;inset:0;background:linear-gradient(145deg,transparent 49.5%,#c97791 50%) left/50% 100% no-repeat,linear-gradient(215deg,transparent 49.5%,#e6a9ba 50%) right/50% 100% no-repeat;z-index:3}
-.flap{position:absolute;left:0;right:0;top:0;height:115px;background:#e7a9ba;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .8s;z-index:5}
-.letter{position:absolute;left:8%;width:84%;bottom:15px;height:140px;background:#fffaf5;border-radius:5px;padding:17px 12px;box-shadow:0 4px 12px #7d4a5b22;transition:transform .9s;z-index:2;color:#9a6378;font-size:16px}
-.seal{position:absolute;z-index:6;left:50%;top:75px;transform:translateX(-50%);width:43px;height:43px;border-radius:50%;background:#b85f7e;color:white;display:grid;place-items:center;font-size:21px;transition:opacity .3s}
-.envelope-wrap.open .flap{transform:rotateX(180deg);z-index:1}.envelope-wrap.open .letter{transform:translateY(-115px);z-index:4}.envelope-wrap.open .seal{opacity:0}
-.hint{font:12px Arial,sans-serif;color:#9b7181;letter-spacing:.08em;margin-top:8px}
-.letter-content{display:none;text-align:left;margin:30px auto 0;max-width:570px;padding:28px clamp(20px,4vw,38px);background:#fffdfa;border:1px solid #f0d9df;border-radius:18px;box-shadow:0 12px 35px #9d607016;line-height:1.85;font-size:17px;animation:rise .7s}
-.letter-content.show{display:block}.letter-content p{margin:0 0 15px}.signoff{text-align:right;color:#a65e78;font-style:italic;margin-top:22px}
-button{border:0;border-radius:99px;padding:13px 23px;background:var(--rose);color:white;font:13px Arial,sans-serif;cursor:pointer}
-button:hover{background:#914d67}.actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:25px}
-.secondary{background:#fff;color:#92556d;border:1px solid #e7bdca}
-footer{margin-top:28px;font:11px Arial,sans-serif;letter-spacing:.12em;color:#a47d8d}
-.spark{position:fixed;color:#fff;animation:float 7s ease-in-out infinite;pointer-events:none}
-@keyframes float{0%,100%{transform:translateY(0);opacity:.35}50%{transform:translateY(-24px);opacity:.9}}
-@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
-@media(max-width:520px){.card{border-radius:20px}.letter-content{font-size:16px}.envelope-wrap{height:185px}.envelope{top:25px}.flap{height:105px}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
-</style><style id="little-universe-navigation">
-.lu-nav{position:sticky;top:0;z-index:9999;width:100%;display:flex;align-items:center;gap:14px;padding:11px clamp(12px,3vw,30px);background:rgba(255,250,247,.94);backdrop-filter:blur(14px);border-bottom:1px solid rgba(194,143,153,.24);box-shadow:0 5px 22px rgba(65,42,54,.07);font:12px Arial,sans-serif;color:#765965}
-.lu-brand{flex:0 0 auto;text-decoration:none;color:#925c72;font-weight:700;letter-spacing:.08em;white-space:nowrap}
-.lu-links{display:flex;align-items:center;gap:7px;overflow-x:auto;scrollbar-width:none;white-space:nowrap;flex:1}
-.lu-links::-webkit-scrollbar{display:none}
-.lu-links a{color:#806b76;text-decoration:none;padding:8px 10px;border-radius:999px;transition:background .2s,color .2s}
-.lu-links a:hover,.lu-links a[aria-current="page"]{background:#f5e3e8;color:#914f69}
-@media(max-width:650px){.lu-nav{align-items:flex-start;flex-direction:column;gap:6px;padding:9px 12px}.lu-links{width:100%;padding-bottom:2px}.lu-links a{padding:7px 9px}}
-</style>
-</head>
-<body><nav class="lu-nav" aria-label="Birthday journey navigation"><a class="lu-brand" href="index.html">♡ OUR LITTLE UNIVERSE</a><div class="lu-links"><a href="index.html">Home</a><a href="playlist.html">Soundtrack</a><a href="30days.html">30 Little Days</a><a href="cinema.html">Cinema</a><a href="movie-diary.html">Movie Diary</a><a href="fortune-cookie.html">Fortune Cookie</a><a href="little-note-jar.html">Note Jar</a><a href="our-quiz.html">Our Quiz</a><a href="movie-story.html">Our Story</a><a href="birthday-eve.html" aria-current="page">Final Letter</a></div></nav>
-<span class="spark" style="top:12%;left:12%;font-size:22px">✦</span><span class="spark" style="top:22%;right:13%;font-size:16px;animation-delay:1.5s">✧</span><span class="spark" style="bottom:16%;left:18%;font-size:19px;animation-delay:2.5s">✦</span><span class="spark" style="bottom:20%;right:12%;font-size:24px;animation-delay:3.5s">✧</span>
-<main><section class="card">
-<div class="kicker">December 26 · A little note before your day</div>
-<h1>One More Sleep ♡</h1>
-<p class="subtitle">The special day is almost here. Before it begins, there's one little letter waiting just for you.</p>
-<div class="counter" id="countdown">1 DAY LEFT · 27 DECEMBER</div>
-<div class="envelope-wrap" id="envelope" role="button" tabindex="0" aria-label="Open the birthday eve letter">
-<div class="envelope"><div class="letter">A little note, saved for you…<br><span style="font-size:22px">♡</span></div><div class="flap"></div><div class="seal">♡</div></div></div>
-<div class="hint" id="hint">TAP THE ENVELOPE TO OPEN YOUR LETTER</div>
-<article class="letter-content" id="letter">
-<p>Hey you,</p>
-<p>Just one more sleep until your birthday. I hope tomorrow brings you the kind of happiness that stays with you long after the candles are blown out.</p>
-<p>I hope you get plenty of reasons to smile, little moments that make you feel appreciated, and time to enjoy everything you love. You deserve a day that feels as lovely and special as the memories you create.</p>
-<p>Thank you for being someone who makes ordinary moments brighter. I made this little birthday journey with care, and I hope every page brings a smile.</p>
-<p>For tonight, enjoy the excitement. Tomorrow is your day. ♡</p>
-<div class="signoff">With lots of good wishes ♡</div>
-</article>
-<div class="actions"><button id="openBtn" type="button">Open the letter ♡</button><button class="secondary" id="replayBtn" type="button">Close &amp; replay</button></div>
-<footer>MADE WITH CARE · THE COUNTDOWN TO 27 DECEMBER</footer>
-</section></main>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at 12% 8%,#fff 0,transparent 28%),linear-gradient(145deg,#f8e8e9,#f5dce5 55%,#fbf0e5);color:#543e4b;font-family:Georgia,serif}
+.lu-nav{position:sticky;top:0;z-index:50;display:flex;gap:12px;align-items:center;padding:10px 3%;background:#fffaf7ed;backdrop-filter:blur(12px);border-bottom:1px solid #e9d1d8;font:12px Arial,sans-serif}.lu-brand{color:#925c72;text-decoration:none;font-weight:bold;white-space:nowrap}.lu-links{display:flex;gap:6px;overflow:auto;white-space:nowrap}.lu-links a{color:#806b76;text-decoration:none;padding:8px 10px;border-radius:20px}.lu-links a:hover,.lu-links a[aria-current=page]{background:#f5e3e8;color:#914f69}
+main{min-height:calc(100vh - 48px);display:grid;place-items:center;padding:30px 15px}.wrap{width:min(850px,100%);padding:clamp(24px,5vw,55px);border:1px solid #fff;background:#fffaf4e8;border-radius:28px;box-shadow:0 25px 80px #87556b22;text-align:center}
+.eyebrow{font:11px Arial,sans-serif;letter-spacing:.23em;text-transform:uppercase;color:#a65e78}h1{font-size:clamp(38px,7vw,68px);font-weight:normal;color:#70485c;margin:15px 0}.intro{max-width:600px;margin:auto;color:#806675;font-size:18px;line-height:1.7}.count{display:inline-block;margin:22px 0;padding:10px 17px;border:1px solid #e9bdcb;border-radius:30px;color:#92556d;font:12px Arial,sans-serif;letter-spacing:.1em;background:#fff9}
+.progress{height:4px;background:#f0dce2;border-radius:10px;max-width:450px;margin:0 auto 28px;overflow:hidden}.bar{height:100%;width:20%;background:#bd7890;transition:width .5s}
+.scene{display:none;animation:rise .6s ease both}.scene.active{display:block}.envelope{width:210px;height:140px;margin:28px auto 22px;background:#d98ca4;border-radius:8px;position:relative;box-shadow:0 14px 30px #94546a30;cursor:pointer}.envelope:before{content:"";position:absolute;inset:0;background:linear-gradient(145deg,transparent 49%,#c97791 50%) left/50% 100% no-repeat,linear-gradient(215deg,transparent 49%,#e6a9ba 50%) right/50% 100% no-repeat}.flap{position:absolute;inset:0 0 auto;height:85px;background:#e7a9ba;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .7s}.seal{position:absolute;left:50%;top:52px;transform:translateX(-50%);width:38px;height:38px;border-radius:50%;background:#b85f7e;color:white;display:grid;place-items:center}.envelope.open .flap{transform:rotateX(180deg)}
+.paper{max-width:610px;margin:20px auto;padding:clamp(22px,4vw,38px);background:#fffefa;border:1px solid #efd9df;border-radius:18px;text-align:left;line-height:1.9;font-size:17px;box-shadow:0 12px 35px #9d607014}.paper p{margin:0 0 15px}.signed{text-align:right;color:#a65e78;font-style:italic}
+.wishes{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:25px auto;max-width:650px}.wish{min-height:120px;border:1px solid #edced8;border-radius:17px;background:#fff;padding:17px 12px;color:#85576b;cursor:pointer;font:14px Georgia,serif;box-shadow:0 7px 20px #87556b0d}.wish span{display:block;font-size:25px;margin-bottom:10px}.wish small{display:none;line-height:1.5}.wish.revealed small{display:block}.wish.revealed strong{display:none}
+.big{font-size:clamp(30px,6vw,52px);color:#a45e7a;margin:15px 0}.buttons{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:24px}button{border:0;border-radius:30px;padding:13px 22px;background:#a95f7a;color:#fff;cursor:pointer;font:13px Arial,sans-serif}button.alt{background:#fff;color:#92556d;border:1px solid #e7bdca}button:disabled{opacity:.4;cursor:not-allowed}footer{margin-top:28px;color:#a47d8d;font:10px Arial,sans-serif;letter-spacing:.15em}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}@media(max-width:650px){.lu-nav{align-items:flex-start;flex-direction:column}.lu-links{width:100%}.wishes{grid-template-columns:1fr}.wish{min-height:95px}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style></head><body>
+<nav class="lu-nav" aria-label="Birthday journey navigation"><a class="lu-brand" href="index.html">♡ OUR LITTLE UNIVERSE</a><div class="lu-links"><a href="index.html">Home</a><a href="playlist.html">Soundtrack</a><a href="30days.html">30 Little Days</a><a href="cinema.html">Cinema</a><a href="movie-diary.html">Movie Diary</a><a href="fortune-cookie.html">Fortune Cookie</a><a href="little-note-jar.html">Note Jar</a><a href="our-quiz.html">Our Quiz</a><a href="movie-story.html">Our Story</a><a href="birthday-eve.html" aria-current="page">Final Letter</a></div></nav>
+<main><section class="wrap"><div class="eyebrow">December 26 · the night before</div><h1>The Last Little Chapter ♡</h1><p class="intro">Before the birthday wishes begin, take a quiet moment to open one last little chapter made with care.</p><div class="count" id="countdown">1 DAY LEFT · 27 DECEMBER</div><div class="progress"><div class="bar" id="bar"></div></div>
+<section class="scene active" data-scene="0"><div class="envelope" id="env" role="button" tabindex="0" aria-label="Open the envelope"><div class="flap"></div><div class="seal">♡</div></div><p class="intro">A little envelope. A little pause. A few words saved for this moment.</p><p style="color:#a16f83;font:11px Arial,sans-serif;letter-spacing:.13em">OPEN THE ENVELOPE TO BEGIN</p></section>
+<section class="scene" data-scene="1"><div class="eyebrow">A note from the heart</div><div class="paper"><p>Hey you,</p><p>Just one more sleep until your birthday. I hope tomorrow brings you the kind of happiness that stays with you long after the candles are blown out.</p><p>I hope you find reasons to smile, little moments that make you feel appreciated, and time to enjoy everything you love.</p></div></section>
+<section class="scene" data-scene="2"><div class="eyebrow">Three little wishes</div><h2 style="font-weight:normal;color:#70485c">Tap each star to reveal a wish</h2><div class="wishes">
+<button class="wish" type="button"><span>✦</span><strong>Wish one</strong><small>May the year ahead bring new adventures and happy surprises.</small></button>
+<button class="wish" type="button"><span>♡</span><strong>Wish two</strong><small>May you always find people and places that make you feel valued.</small></button>
+<button class="wish" type="button"><span>✧</span><strong>Wish three</strong><small>May your favourite dreams find their way a little closer.</small></button>
+</div></section>
+<section class="scene" data-scene="3"><div class="eyebrow">A little thank-you</div><div class="paper"><p>Thank you for being part of so many ordinary moments that became lovely memories.</p><p>This little birthday journey was put together one page at a time, with the hope that it would make you smile. Every song, note, scene and surprise is a small reminder that you deserve to feel celebrated.</p><p>For tonight, enjoy the excitement. Tomorrow is your day. ♡</p><p class="signed">With lots of good wishes ♡</p></div></section>
+<section class="scene" data-scene="4"><div class="eyebrow">And now…</div><div class="big">One more sleep ♡</div><p class="intro">The next chapter begins on 27 December. Until then, keep this little note as a reminder that someone took the time to make you a birthday universe.</p><p class="count">NEXT STOP · 27 DECEMBER</p><div class="buttons"><button type="button" onclick="location.href='index.html'">Return to Our Little Universe</button><button class="alt" type="button" onclick="location.href='movie-story.html'">Replay Our Story</button></div></section>
+<div class="buttons" id="controls"><button class="alt" id="back" type="button" disabled>← Back</button><button id="next" type="button">Begin ♡</button></div><footer>MADE WITH CARE · OUR LITTLE UNIVERSE</footer></section></main>
 <script>
-const envelope=document.getElementById('envelope'),letter=document.getElementById('letter'),hint=document.getElementById('hint');
-function openLetter(){envelope.classList.add('open');letter.classList.add('show');hint.textContent='A LITTLE NOTE, JUST FOR YOU ♡'}
-function closeLetter(){envelope.classList.remove('open');letter.classList.remove('show');hint.textContent='TAP THE ENVELOPE TO OPEN YOUR LETTER'}
-envelope.addEventListener('click',openLetter);
-envelope.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openLetter()}});
-document.getElementById('openBtn').addEventListener('click',openLetter);document.getElementById('replayBtn').addEventListener('click',closeLetter);
-function updateCountdown(){const now=new Date();let target=new Date(now.getFullYear(),11,27);if(now>target)target=new Date(now.getFullYear()+1,11,27);const today=new Date(now.getFullYear(),now.getMonth(),now.getDate());const days=Math.max(0,Math.ceil((target-today)/86400000));document.getElementById('countdown').textContent=days===0?'IT’S THE SPECIAL DAY!':days===1?'1 DAY LEFT · 27 DECEMBER':`${days} DAYS LEFT · 27 DECEMBER`}
-updateCountdown();
+const scenes=[...document.querySelectorAll('.scene')],bar=document.getElementById('bar'),back=document.getElementById('back'),next=document.getElementById('next'),controls=document.getElementById('controls'),env=document.getElementById('env');let current=0;
+function show(n){current=Math.max(0,Math.min(scenes.length-1,n));scenes.forEach((s,i)=>s.classList.toggle('active',i===current));bar.style.width=((current+1)/scenes.length*100)+'%';back.disabled=current===0;next.textContent=current===0?'Begin ♡':current===scenes.length-2?'Last chapter →':current===scenes.length-1?'Start again ↺':'Continue →';controls.style.display=current===scenes.length-1?'none':'flex';}
+function advance(){if(current===scenes.length-1){show(0);return}show(current+1)}
+next.addEventListener('click',advance);back.addEventListener('click',()=>show(current-1));env.addEventListener('click',()=>{env.classList.add('open');setTimeout(()=>show(1),450)});env.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();env.click()}});
+document.querySelectorAll('.wish').forEach(b=>b.addEventListener('click',()=>b.classList.toggle('revealed')));
+function updateCountdown(){const now=new Date();let target=new Date(now.getFullYear(),11,27);if(now>target)target=new Date(now.getFullYear()+1,11,27);const today=new Date(now.getFullYear(),now.getMonth(),now.getDate());const days=Math.max(0,Math.ceil((target-today)/86400000));document.getElementById('countdown').textContent=days===0?'IT’S THE SPECIAL DAY!':days===1?'1 DAY LEFT · 27 DECEMBER':days+' DAYS LEFT · 27 DECEMBER'}updateCountdown();show(0);
 </script></body></html>
