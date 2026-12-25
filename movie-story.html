@@ -25,8 +25,17 @@ button:hover{background:#ffffff38}button:disabled{opacity:.35;cursor:not-allowed
 .toplink{position:absolute;z-index:7;top:18px;left:20px;color:#fff;text-decoration:none;font:12px Arial,sans-serif;background:#080b1866;padding:9px 13px;border-radius:30px}
 @media(max-width:600px){.movie{padding:0}.stage{height:100svh;min-height:0;border-radius:0}.copy{padding:28px 22px 95px}.scene img{object-position:center}.controls{padding:14px 8px;gap:8px}.controls button{padding:11px 16px}}
 </style>
+<style id="little-universe-navigation">
+.lu-nav{position:sticky;top:0;z-index:9999;width:100%;display:flex;align-items:center;gap:14px;padding:11px clamp(12px,3vw,30px);background:rgba(255,250,247,.94);backdrop-filter:blur(14px);border-bottom:1px solid rgba(194,143,153,.24);box-shadow:0 5px 22px rgba(65,42,54,.07);font:12px Arial,sans-serif;color:#765965}
+.lu-brand{flex:0 0 auto;text-decoration:none;color:#925c72;font-weight:700;letter-spacing:.08em;white-space:nowrap}
+.lu-links{display:flex;align-items:center;gap:7px;overflow-x:auto;scrollbar-width:none;white-space:nowrap;flex:1}
+.lu-links::-webkit-scrollbar{display:none}
+.lu-links a{color:#806b76;text-decoration:none;padding:8px 10px;border-radius:999px;transition:background .2s,color .2s}
+.lu-links a:hover,.lu-links a[aria-current="page"]{background:#f5e3e8;color:#914f69}
+@media(max-width:650px){.lu-nav{align-items:flex-start;flex-direction:column;gap:6px;padding:9px 12px}.lu-links{width:100%;padding-bottom:2px}.lu-links a{padding:7px 9px}}
+</style>
 </head>
-<body>
+<body><nav class="lu-nav" aria-label="Birthday journey navigation"><a class="lu-brand" href="index.html">♡ OUR LITTLE UNIVERSE</a><div class="lu-links"><a href="index.html">Home</a><a href="playlist.html">Soundtrack</a><a href="30days.html">30 Little Days</a><a href="cinema.html">Cinema</a><a href="movie-diary.html">Movie Diary</a><a href="fortune-cookie.html">Fortune Cookie</a><a href="little-note-jar.html">Note Jar</a><a href="our-quiz.html">Our Quiz</a><a href="movie-story.html" aria-current="page">Our Story</a><a href="birthday-eve.html">Final Letter</a></div></nav>
 <main class="movie">
   <div class="stage">
     <div class="progress"><div class="bar" id="bar"></div></div>
