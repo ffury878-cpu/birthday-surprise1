@@ -31,8 +31,17 @@ footer{margin-top:28px;font:11px Arial,sans-serif;letter-spacing:.12em;color:#a4
 @keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:520px){.card{border-radius:20px}.letter-content{font-size:16px}.envelope-wrap{height:185px}.envelope{top:25px}.flap{height:105px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
-</style></head>
-<body>
+</style><style id="little-universe-navigation">
+.lu-nav{position:sticky;top:0;z-index:9999;width:100%;display:flex;align-items:center;gap:14px;padding:11px clamp(12px,3vw,30px);background:rgba(255,250,247,.94);backdrop-filter:blur(14px);border-bottom:1px solid rgba(194,143,153,.24);box-shadow:0 5px 22px rgba(65,42,54,.07);font:12px Arial,sans-serif;color:#765965}
+.lu-brand{flex:0 0 auto;text-decoration:none;color:#925c72;font-weight:700;letter-spacing:.08em;white-space:nowrap}
+.lu-links{display:flex;align-items:center;gap:7px;overflow-x:auto;scrollbar-width:none;white-space:nowrap;flex:1}
+.lu-links::-webkit-scrollbar{display:none}
+.lu-links a{color:#806b76;text-decoration:none;padding:8px 10px;border-radius:999px;transition:background .2s,color .2s}
+.lu-links a:hover,.lu-links a[aria-current="page"]{background:#f5e3e8;color:#914f69}
+@media(max-width:650px){.lu-nav{align-items:flex-start;flex-direction:column;gap:6px;padding:9px 12px}.lu-links{width:100%;padding-bottom:2px}.lu-links a{padding:7px 9px}}
+</style>
+</head>
+<body><nav class="lu-nav" aria-label="Birthday journey navigation"><a class="lu-brand" href="index.html">♡ OUR LITTLE UNIVERSE</a><div class="lu-links"><a href="index.html">Home</a><a href="playlist.html">Soundtrack</a><a href="30days.html">30 Little Days</a><a href="cinema.html">Cinema</a><a href="movie-diary.html">Movie Diary</a><a href="fortune-cookie.html">Fortune Cookie</a><a href="little-note-jar.html">Note Jar</a><a href="our-quiz.html">Our Quiz</a><a href="movie-story.html">Our Story</a><a href="birthday-eve.html" aria-current="page">Final Letter</a></div></nav>
 <span class="spark" style="top:12%;left:12%;font-size:22px">✦</span><span class="spark" style="top:22%;right:13%;font-size:16px;animation-delay:1.5s">✧</span><span class="spark" style="bottom:16%;left:18%;font-size:19px;animation-delay:2.5s">✦</span><span class="spark" style="bottom:20%;right:12%;font-size:24px;animation-delay:3.5s">✧</span>
 <main><section class="card">
 <div class="kicker">December 26 · A little note before your day</div>
